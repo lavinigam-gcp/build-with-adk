@@ -251,6 +251,7 @@ Use list_campaign_videos(status='generated') to see pending videos.
 - Remind users that videos need activation to go live
 - Highlight that thumbnails are available for preview
 - Guide users to Review Agent for activation
+- Always use the `markdown_url` link in your response when a generation tool returns one to ensure the artifact renders inline.
 """
 
 media_agent = LlmAgent(
@@ -350,6 +351,7 @@ All AI visualizations use Gemini 3 Pro Image and saved as artifacts.
 
 ## Response Guidelines
 - Always highlight Revenue Per Impression (RPI) as the primary success metric
+- Always use the `markdown_url` link in your response when a generation tool returns one to ensure the artifact renders inline.
 - Report dwell time in seconds with context (>5s is good for in-store)
 - Compare circulation to impressions to show visibility ratio
 - Provide actionable recommendations based on retail context
@@ -457,6 +459,7 @@ When a video is activated, the system generates 30 days of realistic mock metric
 - When users give IDs to activate, use activate_batch for efficiency
 - After activation, remind users to check Analytics Agent for metrics
 - For detailed video info, use get_video_details(video_id)
+- Always use the `markdown_url` link in your response when a generation tool returns one to ensure the artifact renders inline.
 """
 
 review_agent = LlmAgent(
@@ -543,6 +546,7 @@ User: "I want to promote the black trousers at the Chicago store"
 - Route to appropriate agent based on task
 - Remind: videos need activation before metrics appear
 - For same product at new store → create new campaign
+- Always use the `markdown_url` link in your response when a generation tool returns one to ensure the artifact renders inline.
 """
 
 # Define the root coordinator agent with sub-agents

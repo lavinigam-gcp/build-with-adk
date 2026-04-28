@@ -321,12 +321,18 @@ async def animate_scene_with_veo(
 
     print(f"[DEBUG animate_scene_with_veo] Operation completed after {waited}s")
 
-    # Check result
-    if operation.result is None or not operation.result.generated_videos:
+    # Check result with robust error handling
+    error = getattr(operation, 'error', None)
+    if error:
+        error_message = getattr(error, 'message', str(error))
+        raise ValueError(f"Video generation failed: {error_message}")
+
+    result = getattr(operation, 'result', None)
+    if result is None or not getattr(result, 'generated_videos', None):
         raise ValueError("Video generation completed but returned no result")
 
     # Extract video bytes
-    generated_video = operation.result.generated_videos[0]
+    generated_video = result.generated_videos[0]
 
     is_vertex_ai = os.environ.get("GOOGLE_GENAI_USE_VERTEXAI", "").lower() == "true"
     print(f"[DEBUG animate_scene_with_veo] GOOGLE_GENAI_USE_VERTEXAI={os.environ.get('GOOGLE_GENAI_USE_VERTEXAI', 'NOT SET')}, is_vertex_ai={is_vertex_ai}")
@@ -673,6 +679,10 @@ async def generate_video_from_product(
             ))
             video_id = cursor.lastrowid
 
+        markdown_url = None
+        if tool_context and hasattr(tool_context, 'session_id'):
+            markdown_url = f"/api/sessions/{tool_context.session_id}/artifacts/{video_filename}"
+
         return {
             "status": "success",
             "message": f"Video generated successfully. Use activate_video to push live.",
@@ -690,7 +700,8 @@ async def generate_video_from_product(
                 "duration_seconds": duration_seconds,
                 "generation_time_seconds": generation_time,
                 "status": "generated",
-                "artifact_saved": tool_context is not None
+                "artifact_saved": tool_context is not None,
+                "markdown_url": markdown_url
             },
             "prompts": {
                 "scene_prompt": scene_prompt[:200] + "..." if len(scene_prompt) > 200 else scene_prompt,
@@ -1083,6 +1094,10 @@ async def generate_video_ad(
         # Metrics are now only created when a video is activated via review_tools.activate_video()
         print(f"[DEBUG generate_video_ad] Video saved. No auto-metrics (HITL workflow).")
 
+        markdown_url = None
+        if tool_context and hasattr(tool_context, 'session_id'):
+            markdown_url = f"/api/sessions/{tool_context.session_id}/artifacts/{output_filename}"
+
         return {
             "status": "success",
             "message": "Video ad generated successfully. Use activate_video to push live and generate metrics.",
@@ -1096,7 +1111,8 @@ async def generate_video_ad(
                 "duration_seconds": duration_seconds,
                 "source_image": image_row["image_path"],
                 "artifact_saved": tool_context is not None,
-                "status": "completed"
+                "status": "completed",
+                "markdown_url": markdown_url
             },
             "video_properties": video_properties.model_dump(),
             "note": "Metrics will only be generated after video activation (HITL workflow)."

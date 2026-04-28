@@ -25,7 +25,7 @@ MODEL = "gemini-3-flash-preview"  # Main agent model (requires global region)
 
 # Media generation models
 IMAGE_GENERATION = "gemini-3-pro-image-preview"  # For scene image generation (Stage 1)
-VEO_MODEL = "veo-3.1-generate-preview"  # For video animation (Stage 2)
+VEO_MODEL = "veo-3.1-generate-001"  # For video animation (Stage 2)
 
 # Video configuration
 VIDEO_ASPECT_RATIO = "9:16"  # Vertical format for retail displays

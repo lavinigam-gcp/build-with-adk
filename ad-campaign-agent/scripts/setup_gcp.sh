@@ -34,7 +34,7 @@ set -e  # Exit on error
 # =============================================================================
 # Configuration
 # =============================================================================
-GOOGLE_CLOUD_PROJECT="kaggle-on-gcp"
+GOOGLE_CLOUD_PROJECT="document-ai-test-337818"
 GOOGLE_CLOUD_LOCATION="us-central1"
 GCS_BUCKET="${GOOGLE_CLOUD_PROJECT}-ad-campaign-assets"
 

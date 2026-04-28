@@ -1323,6 +1323,10 @@ Create a visually striking revenue heatmap suitable for executive dashboards."""
 
         print(f"[DEBUG MAP VIZ] Step 8: SUCCESS - Map visualization complete!")
 
+        markdown_url = None
+        if artifact_saved and tool_context and hasattr(tool_context, 'session_id'):
+            markdown_url = f"/api/sessions/{tool_context.session_id}/artifacts/{filename}"
+
         return {
             "status": "success",
             "message": f"Generated {visualization_type} map visualization in {style} style",
@@ -1333,6 +1337,7 @@ Create a visually striking revenue heatmap suitable for executive dashboards."""
                 "filename": filename,
                 "artifact_saved": artifact_saved,
                 "artifact_version": version,
+                "markdown_url": markdown_url,
             },
             "data_summary": {
                 "campaigns_shown": len(campaign_data),

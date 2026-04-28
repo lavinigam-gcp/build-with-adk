@@ -1029,6 +1029,10 @@ async def generate_metrics_visualization(
         print(f"[DEBUG VIZ]   - Statistics: min={min_val}, max={max_val}, avg={avg_val:.2f}")
         print(f"[DEBUG VIZ]   - Trend: {trend}")
 
+        markdown_url = None
+        if artifact_saved and tool_context and hasattr(tool_context, 'session_id'):
+            markdown_url = f"/api/sessions/{tool_context.session_id}/artifacts/{filename}"
+
         return {
             "status": "success",
             "message": f"Generated {chart_type} visualization for {campaign_name}",
@@ -1041,6 +1045,7 @@ async def generate_metrics_visualization(
                 "filename": filename,
                 "artifact_saved": artifact_saved,
                 "artifact_version": version,
+                "markdown_url": markdown_url,
                 "data_summary": {
                     "data_points": len(data_points),
                     "min": min_val,

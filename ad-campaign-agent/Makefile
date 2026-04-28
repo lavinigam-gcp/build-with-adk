@@ -8,9 +8,10 @@
 # ============================================================================
 
 ## Install dependencies
+PYTHON := $(shell command -v python3 2>/dev/null || command -v python 2>/dev/null)
 install:
 	@echo "Setting up virtual environment..."
-	python -m venv .venv
+	$(PYTHON) -m venv .venv
 	@echo "Installing dependencies..."
 	.venv/bin/pip install -r app/requirements.txt
 	@echo ""
